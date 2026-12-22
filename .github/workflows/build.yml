@@ -34,7 +34,7 @@ jobs:
             type=raw,value=latest
             type=sha,prefix=sha-,format=short
       # Tests run inside the image, so they cover its Python, browser and web UI
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           load: true
@@ -46,7 +46,7 @@ jobs:
         run: |
           docker run --rm -v "$PWD/tests:/tests:ro" ptl:test \
             sh -c "pip install -q pytest httpx && python -m pytest -p no:cacheprovider /tests"
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         if: github.event_name != 'pull_request'
         with:
           context: .
