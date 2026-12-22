@@ -2,7 +2,7 @@
 
 A small service that logs the films you watch in Plex to your Letterboxd diary. It has its own memory (SQLite) and a web UI.
 
-Letterboxd has no public API (access requires [special approval](https://letterboxd.com/api-beta/)), so the service drives the website with a headless [Camoufox](https://camoufox.com) (Firefox/Playwright) browser.
+Letterboxd has no public API (access requires [special approval](https://letterboxd.com/api-beta/)), so the service drives the website with a headless [Camoucat](https://camoubrowser.com) (Firefox/Playwright) browser.
 
 <img width="1688" height="737" alt="Screenshot 2026-11-06 at 15 35 35" src="https://github.com/user-attachments/assets/f757867e-e632-44e1-9758-1190dd5fdc68" />
 
@@ -92,6 +92,7 @@ Initial values for UI settings can also be set with `PLEX_LIBRARY` (`Films`), `P
 cd app && pip install -r requirements.txt && DATA_DIR=./data python server.py
 # frontend (proxies /api to :7477)
 cd web && npm install && npm run dev
-# tests
-pip install pytest && python -m pytest tests
+# tests (test_e2e.py needs the browser and built UI, so run them inside the image, as CI does)
+docker build -t ptl:test . && docker run --rm -v "$PWD/tests:/tests:ro" ptl:test \
+  sh -c "pip install -q pytest httpx && python -m pytest -p no:cacheprovider /tests"
 ```

@@ -26,7 +26,7 @@ import sys
 import time
 from collections import defaultdict
 
-from camoufox.sync_api import Camoufox
+from camoucat.sync_api import Camoucat
 from playwright.sync_api import TimeoutError as PlaywrightTimeout
 
 from letterboxd import _handle_cookie_consent, _login, send_telegram_message
@@ -264,7 +264,7 @@ def main() -> int:
     args = parser.parse_args()
 
     global USERNAME
-    with Camoufox(headless=True) as browser:
+    with Camoucat(headless=True) as browser:
         page = browser.new_page()
         _goto(page, "https://letterboxd.com/sign-in/")
         _handle_cookie_consent(page)

@@ -14,6 +14,8 @@ PLEX_TOKEN = os.getenv("PLEX_TOKEN", "")
 # Browser-facing Plex address used for links in the UI (defaults to PLEX_URL)
 PLEX_PUBLIC_URL = (os.getenv("PLEX_PUBLIC_URL") or PLEX_URL).rstrip("/")
 
+# Overridden in tests only
+LETTERBOXD_URL = os.getenv("LETTERBOXD_URL", "https://letterboxd.com").rstrip("/")
 LETTERBOXD_USERNAME = os.getenv("LETTERBOXD_USERNAME", "")
 LETTERBOXD_PASSWORD = os.getenv("LETTERBOXD_PASSWORD", "")
 

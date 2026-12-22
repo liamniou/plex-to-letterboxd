@@ -9,7 +9,7 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Runtime libraries for the Camoufox (Firefox) browser
+# Runtime libraries for the Camoucat (Firefox) browser
 RUN apt-get update && apt-get install -y --no-install-recommends \
     wget \
     ca-certificates \
@@ -37,8 +37,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY ./app/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Fetch camoufox browser
-RUN python -m camoufox fetch
+# The launcher reports anonymous anti-bot statistics unless told not to
+ENV CAMOUCAT_TELEMETRY=0
+
+# Fetch the browser release this camoucat version is paired with
+RUN python -m camoucat fetch
 
 COPY ./app ./
 COPY --from=web /web/dist ./static

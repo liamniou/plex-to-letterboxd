@@ -1,4 +1,4 @@
-"""Letterboxd browser automation (Camoufox/Playwright): login, diary scraping, slug lookup and CSV import.
+"""Letterboxd browser automation (Camoucat/Playwright): login, diary scraping, slug lookup and CSV import.
 
 Letterboxd has no public API, so everything goes through a real browser.
 """
@@ -9,14 +9,16 @@ import time
 from io import StringIO
 
 import requests
-from camoufox.sync_api import Camoufox
+from camoucat.sync_api import Camoucat
 from playwright.sync_api import TimeoutError as PlaywrightTimeout
 
 import config
 
 logger = logging.getLogger(__name__)
 
-BASE = "https://letterboxd.com"
+BASE = config.LETTERBOXD_URL
+
+
 class LetterboxdError(RuntimeError):
     """Letterboxd returned something unexpected (error page, challenge, logged out...)."""
 
@@ -179,7 +181,7 @@ class LetterboxdSession:
         self.username = ""
 
     def __enter__(self):
-        self._cm = Camoufox(headless=True)
+        self._cm = Camoucat(headless=True)
         browser = self._cm.__enter__()
         try:
             self.page = browser.new_page()
@@ -242,7 +244,7 @@ class LetterboxdSession:
                 response = _goto(self.page, url)
             except Exception as exc:
                 raise LetterboxdError(f"Lookup {url} failed: {exc}") from exc
-            m = re.search(r"letterboxd\.com/film/([^/]+)/", self.page.url)
+            m = re.search(r"^https?://[^/]+/film/([^/]+)/", self.page.url)
             if m:
                 return m.group(1)
             status = response.status if response else None
