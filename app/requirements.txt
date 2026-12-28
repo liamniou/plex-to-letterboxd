@@ -7,6 +7,6 @@ PlexAPI==4.18.3
 playwright==1.62.0
 requests==2.34.2
 typing_extensions==4.16.0
-urllib3==2.2.3
+urllib3==2.8.1
 fastapi==0.115.6
 uvicorn==0.58.0
